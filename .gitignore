@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.local
+.env.*.local
+
+# Bun (Hostinger usa npm via package-lock.json)
+bun.lock
+bun.lockb
 
 # Editor directories and files
 .vscode/*
