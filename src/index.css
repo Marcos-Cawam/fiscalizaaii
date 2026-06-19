@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FiscalizAí Campinas — Design System
+   Cores em HSL. Nunca usar cores hardcoded em componentes. */
+
+@layer base {
+  :root {
+    --background: 240 100% 99%;            /* #FAFAFF */
+    --foreground: 285 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 285 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 285 20% 14%;
+
+    /* Primária — Roxo profundo #633B74 */
+    --primary: 285 33% 34%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 285 33% 95%;
+
+    /* Secundária — Roxo profundo (alias) */
+    --secondary: 285 33% 34%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-soft: 285 33% 95%;
+
+    /* Destaque — Amarelo âmbar #F3A50F */
+    --accent: 40 89% 51%;
+    --accent-foreground: 285 30% 14%;
+    --accent-soft: 40 89% 94%;
+
+    /* Apoio — Rosa cívico #F15C93 (uso pontual) */
+    --brand-pink: 333 85% 65%;
+    --brand-pink-foreground: 0 0% 100%;
+    --brand-pink-soft: 333 85% 96%;
+
+    /* Sucesso — Verde #439D5D */
+    --success: 132 41% 44%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 132 41% 93%;
+
+    /* Status / criticidade */
+    --crit-low: 132 41% 44%;
+    --crit-med: 48 96% 53%;
+    --crit-high: 25 95% 53%;
+    --crit-critical: 0 84% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --muted: 240 30% 97%;
+    --muted-foreground: 285 10% 42%;
+
+    --border: 285 15% 92%;
+    --input: 285 15% 92%;
+    --ring: 285 33% 34%;
+
+    --radius: 1rem;
+
+    /* Gradientes — roxo dominante, amarelo de destaque */
+    --gradient-hero: linear-gradient(135deg, hsl(285 33% 24%) 0%, hsl(285 33% 44%) 100%);
+    --gradient-purple: linear-gradient(135deg, hsl(285 33% 28%) 0%, hsl(285 40% 52%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(40 89% 51%) 0%, hsl(35 95% 58%) 100%);
+    --gradient-purple-amber: linear-gradient(135deg, hsl(285 33% 34%) 0%, hsl(40 89% 51%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(240 100% 99%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(285 33% 95%) 0px, transparent 50%),
+                     radial-gradient(at 100% 0%, hsl(40 89% 94%) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(240 100% 99%) 0px, transparent 50%);
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px hsl(285 33% 14% / 0.04);
+    --shadow-md: 0 4px 16px -2px hsl(285 33% 24% / 0.08);
+    --shadow-lg: 0 16px 48px -12px hsl(285 33% 24% / 0.18);
+    --shadow-glow: 0 0 40px hsl(285 33% 44% / 0.30);
+
+    /* Sidebar (mobile) */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 285 20% 14%;
+    --sidebar-primary: 285 33% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 285 33% 95%;
+    --sidebar-accent-foreground: 285 33% 34%;
+    --sidebar-border: 285 15% 92%;
+    --sidebar-ring: 285 33% 34%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+}
+
+@layer utilities {
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-purple { background: var(--gradient-purple); }
+  .gradient-accent { background: var(--gradient-accent); }
+  .gradient-purple-amber { background: var(--gradient-purple-amber); }
+  .gradient-soft { background: var(--gradient-soft); }
+  .gradient-mesh { background: var(--gradient-mesh); }
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .shadow-elegant { box-shadow: var(--shadow-md); }
+  .shadow-float { box-shadow: var(--shadow-lg); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .glass {
+    background: hsl(0 0% 100% / 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* Leaflet overrides para combinar com o design */
+.leaflet-container {
+  font-family: inherit;
+  background: hsl(220 14% 96%);
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid hsl(var(--border));
+  padding: 0;
+}
+.leaflet-popup-content { margin: 0.875rem 1rem; font-size: 0.875rem; }
+.leaflet-popup-tip { box-shadow: var(--shadow-md); }
+.leaflet-control-attribution { font-size: 0.65rem; opacity: 0.6; }
